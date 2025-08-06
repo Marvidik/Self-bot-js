@@ -1,8 +1,15 @@
 
-
+const express = require('express');
 const {Client} = require('discord.js-selfbot-v13');
 
 require('dotenv').config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Basic endpoint to keep Render happy
+app.get('/', (req, res) => res.send('Bot is running!'));
+app.listen(PORT, () => console.log(`✅ Web server running on port ${PORT}`));
 
 const client = new Client({
   checkUpdate: false });
