@@ -1,6 +1,6 @@
 
 const express = require('express');
-const {Client} = require('discord.js-selfbot-v13');
+const { Client } = require('discord.js-selfbot-v13');
 
 require('dotenv').config();
 
@@ -12,14 +12,15 @@ app.get('/', (req, res) => res.send('Bot is running!'));
 app.listen(PORT, () => console.log(`✅ Web server running on port ${PORT}`));
 
 const client = new Client({
-  checkUpdate: false });
+  checkUpdate: false
+});
 
 
 client.on('ready', async () => {
   console.log(`Logged in as ${client.user.tag}!`);
 });
 
-const CHANNEL_ID = '1401116191442997271';
+const CHANNEL_ID = process.env.CHANNEL_ID;
 
 // Listen for new members joining
 client.on('guildMemberAdd', async (member) => {
